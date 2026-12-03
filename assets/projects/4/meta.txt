@@ -1,0 +1,12 @@
+title: Reusable Grid-Based Level Authoring Tool
+emoji: 🛠️
+meta: Unity · C# · MVP Architecture
+description: A reusable Unity Editor tool designed for efficient grid-based puzzle level creation.
+# image: cover.jpg
+# video: demo.mp4
+bullets:
+- Generic grid architecture
+- ScriptableObject-based configuration
+- Tile-palette workflow
+- Reusable editor framework
+- MVP architecture

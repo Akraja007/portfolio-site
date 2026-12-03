@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuppuraja. A — Unity Game Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf9;--surface:#fff;--text:#1c1917;--muted:#57534e;--line:#e7e5e4;--accent:#0d9488;--accent-soft:#ccfbf1;--code-bg:#f5f5f4;--kw:#7c3aed;--ty:#0369a1;--st:#b45309;--cm:#78716c;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0a09;--surface:#161312;--text:#f5f5f4;--muted:#a8a29e;--line:#292524;--accent:#2dd4bf;--accent-soft:#134e4a;--code-bg:#1c1917;--kw:#c4b5fd;--ty:#7dd3fc;--st:#fcd34d;--cm:#78716c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0a09;--surface:#161312;--text:#f5f5f4;--muted:#a8a29e;--line:#292524;--accent:#2dd4bf;--accent-soft:#134e4a;--code-bg:#1c1917;--kw:#c4b5fd;--ty:#7dd3fc;--st:#fcd34d;--cm:#78716c;color-scheme:dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-family:var(--mono);font-weight:500;font-size:15px}.logo span{color:var(--accent)}
+.links{display:flex;gap:18px;align-items:center;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--text)}.links .hide{display:none}
+@media(min-width:620px){.links .hide{display:inline}}
+#theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:14px}
+section{padding:64px 0 8px}
+h2{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--accent);margin:0 0 22px;letter-spacing:.02em}
+h2::before{content:"// ";color:var(--cm)}
+.hero{padding-top:72px}
+.hero .hi{font-family:var(--mono);font-size:14px;color:var(--accent)}
+.open{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;border:1px solid var(--line);background:var(--surface);padding:4px 12px;border-radius:99px;margin-bottom:18px;color:var(--muted)}
+.open i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+h1{font-size:clamp(34px,7vw,54px);line-height:1.1;margin:10px 0 14px;letter-spacing:-.02em}
+.role{font-size:clamp(17px,3vw,21px);color:var(--muted);margin:0 0 18px}
+.lede{max-width:560px;color:var(--muted);margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:10px 18px;border-radius:9px;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#04201d}
+.btn:hover{transform:translateY(-1px)}
+.code{margin-top:36px;background:var(--code-bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.code .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center}
+.code .bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.code .bar span{margin-left:8px;font-family:var(--mono);font-size:12px;color:var(--cm)}
+.code pre{margin:0;padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.7}
+.kw{color:var(--kw)}.ty{color:var(--ty)}.st{color:var(--st)}.cm{color:var(--cm)}
+.cursor{display:inline-block;width:7px;height:1em;background:var(--accent);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px;transition:border-color .2s}
+.card:hover{border-color:var(--accent)}
+.card h3{margin:0 0 4px;font-size:19px}
+.meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:12px}
+.card p{margin:0 0 12px;color:var(--muted)}
+.card ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:15px}
+.card li{margin:3px 0}.card li::marker{color:var(--accent)}
+.card .row{display:flex;gap:14px;font-size:14px;font-weight:500}
+.card .row a{color:var(--accent)}.card .row a:hover{text-decoration:underline}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.media{margin:0 0 14px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--code-bg)}
+.media img,.media video{display:block;width:100%;height:auto}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.skill h4{margin:0 0 10px;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
+.job{border-left:2px solid var(--accent);padding-left:18px;margin-bottom:22px}
+.job h3{margin:0;font-size:18px}.job .meta{margin:4px 0 8px}.job p{margin:0;color:var(--muted)}
+.about p{color:var(--muted);max-width:620px;margin:0 0 12px}
+.contact-list{display:grid;gap:10px;font-family:var(--mono);font-size:14px}
+.contact-list div{display:flex;gap:12px;flex-wrap:wrap}
+.contact-list b{color:var(--cm);font-weight:400;min-width:74px}
+.contact-list a:hover{color:var(--accent)}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:26px 0 36px;text-align:center;color:var(--muted);font-size:14px}
+footer code{font-family:var(--mono);font-size:12px;color:var(--cm)}
+</style>
+</head>
+<body>
+
+<!-- DEFAULT CONTENT (fallback only).
+     When hosted, the site first reads these text files:
+       assets/site/meta.txt             -> name, links, skills, experience, about
+       assets/projects/1/meta.txt, 2/, 3/ ...  -> one folder per project (image, video, links)
+     Anything it cannot find falls back to the defaults below. -->
+<script>
+const SITE = {
+  name: "Kuppuraja. A",
+  role: "Unity Game Developer · C# Programmer",
+  openToWork: true,
+  intro: "2 years building commercial mobile games with Unity and C#. I work on gameplay systems, editor tooling, procedural 3D and mobile AR, and I care about clean architecture and performance.",
+  location: "Namakkal, Tamil Nadu, India",
+  email: "akraja.dev@gmail.com",
+  links: {
+    github: "https://github.com/Akraja007",
+    linkedin: "https://www.linkedin.com/in/kuppuraja-game-developer/",
+    itch: "https://ak-raja.itch.io/"
+  },
+  resume: "",            // e.g. "assets/resume.pdf" — leave empty to hide the button
+  levelsShipped: 300,    // shown in the code card in the hero
+  footer: "Thanks for visiting my portfolio! 🎮",
+
+  projects: [
+    {
+      emoji: "🚜", title: "JCB Simulator", tag: "In development",
+      meta: "Unity · C# · URP",
+      image: "assets/jcb.jpg", video: "assets/jcb.mp4",      // empty "" to hide
+      description: "A mobile-focused JCB simulation game featuring interactive excavator controls and realistic digging mechanics.",
+      bullets: [
+        "Custom excavator control systems",
+        "Interactive bucket digging mechanics",
+        "Runtime terrain deformation",
+        "Procedural excavated soil effects",
+        "Custom terrain shaders",
+        "Unity Job System + Burst for parallel terrain processing",
+        "Mobile performance optimization"
+      ],
+      links: []                                               // e.g. [{label:"Source", url:"https://..."}]
+    },
+    {
+      emoji: "🎯", title: "AR Wave Shooter", tag: "Personal",
+      meta: "Unity · C# · AR Foundation · Android",
+      image: "assets/ar-wave-shooter.jpg", video: "assets/ar-wave-shooter.mp4",
+      description: "A 3D augmented reality wave shooter for Android, played in your real-world space.",
+      bullets: [
+        "AR plane detection and real-world environment placement",
+        "Enemy wave spawning system",
+        "Player shooting mechanics",
+        "Enemy targeting and gameplay interactions in AR"
+      ],
+      links: [{ label: "Play on itch.io", url: "https://ak-raja.itch.io/" }]
+    },
+    {
+      emoji: "🎮", title: "Escape Game: World of Escapers", tag: "Commercial",
+      meta: "HFG Entertainments Pvt. Ltd. · Mobile puzzle game",
+      image: "", video: "",
+      description: "Worked on a commercial mobile puzzle game as a Junior Unity Developer.",
+      bullets: [
+        "Developed 300+ production-ready puzzle levels",
+        "Built reusable gameplay systems",
+        "Implemented multiple puzzle mechanics",
+        "Improved development efficiency through modular architecture"
+      ],
+      links: []
+    },
+    {
+      emoji: "🛠️", title: "Reusable Grid-Based Level Authoring Tool", tag: "",
+      meta: "Unity · C# · MVP Architecture",
+      image: "", video: "",
+      description: "A reusable Unity Editor tool designed for efficient grid-based puzzle level creation.",
+      bullets: [
+        "Generic grid architecture",
+        "ScriptableObject-based configuration",
+        "Tile-palette workflow",
+        "Reusable editor framework",
+        "MVP architecture"
+      ],
+      links: []
+    }
+  ],
+
+  skills: {
+    "Programming": ["C#", "OOP", "Generics", "LINQ", "Async/Await", "Reflection"],
+    "Unity": ["Gameplay Programming", "Physics", "UI", "Animation", "ScriptableObjects", "Editor Scripting"],
+    "Graphics": ["URP", "Shader Graph", "HLSL", "Terrain Shaders"],
+    "Architecture": ["SOLID", "Design Patterns", "MVP", "Reusable Systems"],
+    "Optimization": ["Unity Profiler", "Object Pooling", "Memory Optimization", "Job System", "Burst"],
+    "Mobile AR": ["AR Foundation", "Plane Detection", "Object Placement"],
+    "Tools": ["Git", "Odin Inspector", "DOTween"]
+  },
+
+  experience: [
+    {
+      title: "Junior Unity Developer",
+      company: "HFG Entertainments Pvt. Ltd.", place: "Chennai", dates: "Sep 2024 – Aug 2026",
+      summary: "Nearly 2 years of professional experience developing commercial mobile games using Unity and C#."
+    }
+  ],
+
+  about: [
+    "I enjoy solving challenging gameplay programming problems and building reusable technical systems.",
+    "My interests include simulation games, gameplay mechanics, real-time 3D graphics, and performance optimization.",
+    "I’m always interested in collaborating on interesting game development projects."
+  ]
+};
+</script>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">&lt;<span>kuppuraja</span>/&gt;</a>
+  <div class="links">
+    <a href="#projects">Projects</a><a class="hide" href="#skills">Skills</a><a class="hide" href="#experience">Experience</a><a href="#contact">Contact</a>
+    <button id="theme" aria-label="Toggle theme">◐</button>
+  </div>
+</div></nav>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="open" id="open"><i></i>Open to work</div>
+    <div class="hi">&gt; hello, world</div>
+    <h1 id="name"></h1>
+    <p class="role" id="role"></p>
+    <p class="lede" id="intro"></p>
+    <div class="btns" id="btns"></div>
+    <div class="code">
+      <div class="bar"><i></i><i></i><i></i><span>Developer.cs</span></div>
+<pre><span class="kw">public class</span> <span class="ty">Developer</span> : <span class="ty">MonoBehaviour</span>
+{
+    <span class="kw">string</span> name     = <span class="st">"<span id="c-name"></span>"</span>;
+    <span class="kw">string</span> engine   = <span class="st">"Unity + C#"</span>;
+    <span class="kw">string</span> location = <span class="st">"<span id="c-loc"></span>"</span>;
+    <span class="kw">int</span>    levelsShipped = <span class="st" id="c-lv"></span>;
+
+    <span class="kw">void</span> Update() <span class="cm">// every frame</span>
+    {
+        <span class="ty">Build</span>(<span class="st">"fun things"</span>); <span class="cm">// still running</span><span class="cursor"></span>
+    }
+}</pre>
+    </div>
+  </section>
+  <section id="projects"><h2>featured_projects</h2><div id="projects-list"></div></section>
+  <section id="skills"><h2>technical_skills</h2><div class="grid" id="skills-list"></div></section>
+  <section id="experience"><h2>experience</h2><div id="exp-list"></div></section>
+  <section id="about"><h2>about_me</h2><div class="about" id="about-list"></div></section>
+  <section id="contact"><h2>contact</h2><div class="contact-list" id="contact-list"></div></section>
+</main>
+<footer><div class="wrap"><span id="foot"></span><br><code>// built with care · © <span id="yr"></span> <span id="foot-name"></span></code></div></footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var esc=function(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+  /* ---------- meta.txt parser:  key: value   |   key:  + "- item" lines ---------- */
+  function parse(txt){
+    var o={},key=null;
+    txt.split(/\r?\n/).forEach(function(line){
+      var t=line.trim();
+      if(!t||t.charAt(0)==='#')return;
+      if(t.indexOf('- ')===0){if(key&&Array.isArray(o[key]))o[key].push(t.slice(2).trim());return;}
+      var m=t.match(/^([A-Za-z_]+)\s*:\s*(.*)$/);
+      if(!m)return;
+      key=m[1].toLowerCase();
+      if(key==='link'){(o.linklist=o.linklist||[]).push(m[2]);key=null;}
+      else if(m[2]==='')o[key]=[];
+      else o[key]=m[2];
+    });
+    return o;
+  }
+  function path(v,dir){
+    if(!v)return '';
+    return /^(https?:|\/|assets\/|data:)/.test(v)?v:dir+'/'+v;
+  }
+  function toProject(o,dir){
+    return {emoji:o.emoji||'',title:o.title,tag:o.tag||'',meta:o.meta||'',
+      image:path(o.image,dir),video:path(o.video,dir),description:o.description||'',
+      bullets:o.bullets||[],
+      links:(o.linklist||[]).map(function(s){var p=s.split('|');return {label:(p[0]||'').trim(),url:(p[1]||'').trim()}}).filter(function(l){return l.url})};
+  }
+  function mergeSite(o){
+    var S=JSON.parse(JSON.stringify(SITE));
+    ['name','role','intro','location','email','footer','resume'].forEach(function(k){if(o[k]!==undefined)S[k]=o[k]});
+    if(o.open_to_work!==undefined)S.openToWork=/^(true|yes|1)$/i.test(o.open_to_work);
+    if(o.levels_shipped!==undefined)S.levelsShipped=o.levels_shipped;
+    ['github','linkedin','itch'].forEach(function(k){if(o[k]!==undefined)S.links[k]=o[k]});
+    if(o.about&&o.about.length)S.about=o.about;
+    if(o.skills&&o.skills.length){S.skills={};o.skills.forEach(function(i){var x=i.indexOf(':');if(x>0)S.skills[i.slice(0,x).trim()]=i.slice(x+1).split(',').map(function(s){return s.trim()}).filter(Boolean)})}
+    if(o.experience&&o.experience.length)S.experience=o.experience.map(function(i){var p=i.split('|').map(function(s){return s.trim()});return {title:p[0],company:p[1],place:p[2],dates:p[3],summary:p[4]||''}});
+    return S;
+  }
+
+  /* ---------- load meta files (falls back to the defaults in SITE) ---------- */
+  function get(url){
+    return fetch(url,{cache:'no-cache'}).then(function(r){
+      if(!r.ok||/html/i.test(r.headers.get('content-type')||''))throw 0;
+      return r.text();
+    });
+  }
+  function load(){
+    var site=get('assets/site/meta.txt').then(function(t){return mergeSite(parse(t))}).catch(function(){return SITE});
+    var ps=[];
+    for(var i=1;i<=15;i++)(function(n){
+      var d='assets/projects/'+n;
+      ps.push(get(d+'/meta.txt').then(function(t){var o=parse(t);if(!o.title)throw 0;return toProject(o,d)}).catch(function(){return null}));
+    })(i);
+    return Promise.all([site,Promise.all(ps)]).then(function(r){
+      var list=[];
+      for(var i=0;i<r[1].length;i++){if(!r[1][i])break;list.push(r[1][i]);}
+      return list.length?Object.assign({},r[0],{projects:list}):r[0];
+    }).catch(function(){return SITE});
+  }
+
+  /* ---------- render ---------- */
+  function render(S){
+    document.title=S.name+' — '+S.role.split(' · ')[0];
+    $('#name').textContent=S.name;$('#role').textContent=S.role;$('#intro').textContent=S.intro;
+    $('#c-name').textContent=S.name;$('#c-loc').textContent=S.location;$('#c-lv').textContent=S.levelsShipped;
+    $('#foot').textContent=S.footer;$('#foot-name').textContent=S.name;$('#yr').textContent=new Date().getFullYear();
+    if(!S.openToWork)$('#open').remove();
+
+    var b='<a class="btn primary" href="#projects">View projects</a>';
+    if(S.resume)b+='<a class="btn" href="'+esc(S.resume)+'">Download resume</a>';
+    if(S.links.github)b+='<a class="btn" href="'+esc(S.links.github)+'">GitHub</a>';
+    b+='<a class="btn" href="#contact">Get in touch</a>';
+    $('#btns').innerHTML=b;
+
+    $('#projects-list').innerHTML=S.projects.map(function(p){
+      return '<article class="card"><h3>'+esc(p.emoji)+' '+esc(p.title)+(p.tag?' <span class="tag">'+esc(p.tag)+'</span>':'')+'</h3>'
+      +'<div class="meta">'+esc(p.meta)+'</div>'
+      +(p.image?'<div class="media"><img src="'+esc(p.image)+'" alt="'+esc(p.title)+'"></div>':'')
+      +(p.video?'<div class="media"><video controls playsinline preload="metadata"><source src="'+esc(p.video)+'" type="video/mp4"></video></div>':'')
+      +'<p>'+esc(p.description)+'</p>'
+      +'<ul>'+p.bullets.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'
+      +(p.links&&p.links.length?'<div class="row">'+p.links.map(function(l){return '<a href="'+esc(l.url)+'">'+esc(l.label)+' →</a>'}).join('')+'</div>':'')
+      +'</article>';
+    }).join('');
+
+    $('#skills-list').innerHTML=Object.keys(S.skills).map(function(k){
+      return '<div class="skill"><h4>'+esc(k)+'</h4><div class="chips">'+S.skills[k].map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div></div>';
+    }).join('');
+
+    $('#exp-list').innerHTML=S.experience.map(function(e){
+      return '<div class="job"><h3>'+esc(e.title)+'</h3><div class="meta">'+esc(e.company)+(e.place?' · '+esc(e.place):'')+' · '+esc(e.dates)+'</div><p>'+esc(e.summary)+'</p></div>';
+    }).join('');
+
+    $('#about-list').innerHTML=S.about.map(function(t){return '<p>'+esc(t)+'</p>'}).join('');
+
+    var c=[['email','<a href="mailto:'+esc(S.email)+'">'+esc(S.email)+'</a>']];
+    if(S.links.linkedin)c.push(['linkedin','<a href="'+esc(S.links.linkedin)+'">'+esc(S.links.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\//,'').replace(/\/$/,''))+'</a>']);
+    if(S.links.github)c.push(['github','<a href="'+esc(S.links.github)+'">'+esc(S.links.github.replace(/^https?:\/\//,''))+'</a>']);
+    if(S.links.itch)c.push(['itch.io','<a href="'+esc(S.links.itch)+'">'+esc(S.links.itch.replace(/^https?:\/\//,'').replace(/\/$/,''))+'</a>']);
+    c.push(['location','<span>'+esc(S.location)+'</span>']);
+    if(S.resume)c.push(['resume','<a href="'+esc(S.resume)+'">download.pdf</a>']);
+    $('#contact-list').innerHTML=c.map(function(r){return '<div><b>'+r[0]+'</b>'+r[1]+'</div>'}).join('');
+
+    function drop(el){var m=el.closest('.media');if(m)m.remove();}
+    document.querySelectorAll('.media img').forEach(function(i){
+      if(i.complete&&i.naturalWidth===0)drop(i);
+      i.addEventListener('error',function(){drop(i);});
+    });
+    document.querySelectorAll('.media video').forEach(function(v){
+      var s=v.querySelector('source');
+      if(s)s.addEventListener('error',function(){drop(v);});
+      if(v.networkState===3)drop(v);
+    });
+    window.addEventListener('load',function(){document.querySelectorAll('.media video').forEach(function(v){if(v.networkState===3)drop(v);});});
+  }
+  load().then(render);
+
+  /* ---------- theme toggle ---------- */
+  var root=document.documentElement;
+  try{var t=localStorage.getItem('theme');if(t)root.setAttribute('data-theme',t);}catch(e){}
+  $('#theme').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

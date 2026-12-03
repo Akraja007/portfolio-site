@@ -1,0 +1,18 @@
+# PROJECT 1 — files named in image/video live in THIS folder (or use a full https link)
+title: JCB Simulator
+emoji: 🚜
+tag: In development
+meta: Unity · C# · URP
+description: A mobile-focused JCB simulation game featuring interactive excavator controls and realistic digging mechanics.
+image: cover.jpg
+video: gameplay.mp4
+# link: Watch on YouTube | https://youtube.com/your-video
+# link: Source | https://github.com/Akraja007/your-repo
+bullets:
+- Custom excavator control systems
+- Interactive bucket digging mechanics
+- Runtime terrain deformation
+- Procedural excavated soil effects
+- Custom terrain shaders
+- Unity Job System + Burst for parallel terrain processing
+- Mobile performance optimization

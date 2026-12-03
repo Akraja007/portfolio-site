@@ -1,0 +1,12 @@
+title: Escape Game: World of Escapers
+emoji: 🎮
+tag: Commercial
+meta: HFG Entertainments Pvt. Ltd. · Mobile puzzle game
+description: Worked on a commercial mobile puzzle game as a Junior Unity Developer.
+# image: cover.jpg
+# video: gameplay.mp4
+bullets:
+- Developed 300+ production-ready puzzle levels
+- Built reusable gameplay systems
+- Implemented multiple puzzle mechanics
+- Improved development efficiency through modular architecture

@@ -1,0 +1,33 @@
+# SITE META — edit values after the colon. Lines starting with # are ignored.
+name: Kuppuraja. A
+role: Unity Game Developer · C# Programmer
+open_to_work: true
+intro: 2 years building commercial mobile games with Unity and C#. I work on gameplay systems, editor tooling, procedural 3D and mobile AR, and I care about clean architecture and performance.
+location: Namakkal, Tamil Nadu, India
+email: akraja.dev@gmail.com
+github: https://github.com/Akraja007
+linkedin: https://www.linkedin.com/in/kuppuraja-game-developer/
+itch: https://ak-raja.itch.io/
+# resume: put the PDF in assets/ and uncomment the next line
+# resume: assets/resume.pdf
+levels_shipped: 300
+footer: Thanks for visiting my portfolio! 🎮
+
+# Skills: one per line -> Group: item, item, item
+skills:
+- Programming: C#, OOP, Generics, LINQ, Async/Await, Reflection
+- Unity: Gameplay Programming, Physics, UI, Animation, ScriptableObjects, Editor Scripting
+- Graphics: URP, Shader Graph, HLSL, Terrain Shaders
+- Architecture: SOLID, Design Patterns, MVP, Reusable Systems
+- Optimization: Unity Profiler, Object Pooling, Memory Optimization, Job System, Burst
+- Mobile AR: AR Foundation, Plane Detection, Object Placement
+- Tools: Git, Odin Inspector, DOTween
+
+# Experience: Title | Company | Place | Dates | Summary
+experience:
+- Junior Unity Developer | HFG Entertainments Pvt. Ltd. | Chennai | Sep 2024 – Aug 2026 | Nearly 2 years of professional experience developing commercial mobile games using Unity and C#.
+
+about:
+- I enjoy solving challenging gameplay programming problems and building reusable technical systems.
+- My interests include simulation games, gameplay mechanics, real-time 3D graphics, and performance optimization.
+- I’m always interested in collaborating on interesting game development projects.
