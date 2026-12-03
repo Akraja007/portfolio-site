@@ -3,8 +3,11 @@ emoji: 🎯
 tag: Personal
 meta: Unity · C# · AR Foundation · Android
 description: A 3D augmented reality wave shooter for Android, played in your real-world space.
+# GALLERY (like a product page): videos show FIRST, then images. Repeat a line to add more.
+# video: https://youtu.be/YOUR_VIDEO_ID
 image: cover.jpg
-video: gameplay.mp4
+# image: shot2.jpg
+# image: shot3.jpg
 link: Play on itch.io | https://ak-raja.itch.io/
 bullets:
 - AR plane detection and real-world environment placement

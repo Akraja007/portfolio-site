@@ -11,3 +11,19 @@ HOST ON GITHUB PAGES
 2. Settings -> Pages -> Deploy from branch -> main / root.
 NOTE: opening index.html by double-click shows the default content only;
 meta.txt files are read when the site is served over http(s) (GitHub Pages or a local server).
+
+VIDEO TIPS
+- The file name in meta.txt must match exactly (GitHub Pages is case-sensitive: demo.mp4 is not Demo.mp4).
+- Use H.264 video + AAC audio. Convert with:
+  ffmpeg -i input.mp4 -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart -crf 26 demo.mp4
+- Keep files small (under ~25 MB; GitHub rejects files over 100 MB). For long videos, upload to YouTube and use
+  video: https://youtu.be/XXXXXXXXXXX in meta.txt.
+
+GALLERY (Amazon-style)
+- In each project meta.txt: video lines come first, then image lines. Repeat the line to add more.
+    video: https://youtu.be/AAAAAAAAAAA
+    video: https://youtu.be/BBBBBBBBBBB
+    image: cover.jpg
+    image: shot2.jpg
+- Videos play inside the site (YouTube embed). Images are files in the same project folder, or full https links.
+- One item = no arrows/thumbnails. Missing images are skipped automatically.

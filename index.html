@@ -59,13 +59,27 @@ h1{font-size:clamp(34px,7vw,54px);line-height:1.1;margin:10px 0 14px;letter-spac
 .tag{display:inline-block;font-family:var(--mono);font-size:11px;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle}
 .media{margin:0 0 14px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--code-bg)}
 .media img,.media video{display:block;width:100%;height:auto}
+.media.yt{aspect-ratio:16/9}.media iframe{display:block;width:100%;height:100%;border:0}
+.gal{margin:0 0 16px}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:10px;overflow:hidden;touch-action:pan-y}
+.stage img,.stage video,.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.nav:hover{background:rgba(0,0,0,.8)}.nav.prev{left:8px}.nav.next{right:8px}
+.count{position:absolute;right:10px;bottom:10px;font-family:var(--mono);font-size:11px;background:rgba(0,0,0,.6);color:#fff;padding:2px 8px;border-radius:99px;z-index:2;pointer-events:none}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.thumb{flex:0 0 auto;width:88px;aspect-ratio:16/9;border:2px solid var(--line);border-radius:8px;overflow:hidden;position:relative;cursor:pointer;padding:0;background:#111}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.on{border-color:var(--accent)}.thumb:hover{border-color:var(--accent)}
+.thumb .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;background:rgba(0,0,0,.35)}
+.vnote{margin:0;padding:14px 16px;font-size:14px;color:var(--muted)}.vnote a{color:var(--accent);text-decoration:underline}
 .grid{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
 .skill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .skill h4{margin:0 0 10px;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
-.job{border-left:2px solid var(--accent);padding-left:18px;margin-bottom:22px}
+#exp-list{border-left:2px solid var(--accent);padding-left:18px}
+.job{margin-bottom:26px}.job:last-child{margin-bottom:0}
 .job h3{margin:0;font-size:18px}.job .meta{margin:4px 0 8px}.job p{margin:0;color:var(--muted)}
 .job ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
 .job li{margin:4px 0}.job li::marker{color:var(--accent)}
@@ -107,7 +121,7 @@ const SITE = {
     {
       emoji: "🚜", title: "JCB Simulator", tag: "In development",
       meta: "Unity · C# · URP",
-      image: "assets/jcb.jpg", video: "assets/jcb.mp4",      // empty "" to hide
+      videos: [], images: [],   // YouTube links first, then image paths
       description: "A mobile-focused JCB simulation game featuring interactive excavator controls and realistic digging mechanics.",
       bullets: [
         "Custom excavator control systems",
@@ -123,7 +137,7 @@ const SITE = {
     {
       emoji: "🎯", title: "AR Wave Shooter", tag: "Personal",
       meta: "Unity · C# · AR Foundation · Android",
-      image: "assets/ar-wave-shooter.jpg", video: "assets/ar-wave-shooter.mp4",
+      videos: [], images: [],   // YouTube links first, then image paths
       description: "A 3D augmented reality wave shooter for Android, played in your real-world space.",
       bullets: [
         "AR plane detection and real-world environment placement",
@@ -136,7 +150,7 @@ const SITE = {
     {
       emoji: "🎮", title: "Escape Game: World of Escapers", tag: "Commercial",
       meta: "HFG Entertainments Pvt. Ltd. · Mobile puzzle game",
-      image: "", video: "",
+      videos: [], images: [],   // YouTube links first, then image paths
       description: "Worked on a commercial mobile puzzle game as a Junior Unity Developer.",
       bullets: [
         "Developed 300+ production-ready puzzle levels",
@@ -149,7 +163,7 @@ const SITE = {
     {
       emoji: "🛠️", title: "Reusable Grid-Based Level Authoring Tool", tag: "",
       meta: "Unity · C# · MVP Architecture",
-      image: "", video: "",
+      videos: [], images: [],   // YouTube links first, then image paths
       description: "A reusable Unity Editor tool designed for efficient grid-based puzzle level creation.",
       bullets: [
         "Generic grid architecture",
@@ -255,7 +269,7 @@ const SITE = {
       var m=t.match(/^([A-Za-z_]+)\s*:\s*(.*)$/);
       if(!m)return;
       key=m[1].toLowerCase();
-      if(key==='link'){(o.linklist=o.linklist||[]).push(m[2]);key=null;}
+      if(key==='link'||key==='video'||key==='image'){(o[key+'list']=o[key+'list']||[]).push(m[2]);key=null;}
       else if(m[2]==='')o[key]=[];
       else o[key]=m[2];
     });
@@ -267,7 +281,7 @@ const SITE = {
   }
   function toProject(o,dir){
     return {emoji:o.emoji||'',title:o.title,tag:o.tag||'',meta:o.meta||'',
-      image:path(o.image,dir),video:path(o.video,dir),description:o.description||'',
+      videos:(o.videolist||[]).concat(o.videos||[]).map(function(s){return path(s,dir)}),images:(o.imagelist||[]).concat(o.images||[]).map(function(s){return path(s,dir)}),description:o.description||'',
       bullets:o.bullets||[],
       links:(o.linklist||[]).map(function(s){var p=s.split('|');return {label:(p[0]||'').trim(),url:(p[1]||'').trim()}}).filter(function(l){return l.url})};
   }
@@ -279,7 +293,16 @@ const SITE = {
     ['github','linkedin','itch'].forEach(function(k){if(o[k]!==undefined)S.links[k]=o[k]});
     if(o.about&&o.about.length)S.about=o.about;
     if(o.skills&&o.skills.length){S.skills={};o.skills.forEach(function(i){var x=i.indexOf(':');if(x>0)S.skills[i.slice(0,x).trim()]=i.slice(x+1).split(',').map(function(s){return s.trim()}).filter(Boolean)})}
-    if(o.experience&&o.experience.length)S.experience=o.experience.map(function(i,ix){var p=i.split('|').map(function(s){return s.trim()}),sb=((o._subs||{}).experience||{})[ix]||[],tech=[],bl=[];sb.forEach(function(x){var m=x.match(/^tech\s*:\s*(.*)$/i);if(m)tech=m[1].split(',').map(function(s){return s.trim()}).filter(Boolean);else bl.push(x)});return {title:p[0],company:p[1],place:p[2],dates:p[3],summary:p[4]||'',bullets:bl,tech:tech}});
+    if(o.experience&&o.experience.length){
+      var ex=[],attach=function(c,list){list.forEach(function(x){var m=x.match(/^tech\s*:\s*(.*)$/i);if(m)c.tech=m[1].split(',').map(function(s){return s.trim()}).filter(Boolean);else c.bullets.push(x)})};
+      o.experience.forEach(function(i,ix){
+        var subs=((o._subs||{}).experience||{})[ix]||[];
+        if(i.indexOf('|')<0&&ex.length){attach(ex[ex.length-1],[i].concat(subs));return;}  /* a line with no | belongs to the job above */
+        var p=i.split('|').map(function(s){return s.trim()}),c={title:p[0],company:p[1],place:p[2],dates:p[3],summary:p[4]||'',bullets:[],tech:[]};
+        attach(c,subs);ex.push(c);
+      });
+      S.experience=ex;
+    }
     return S;
   }
 
@@ -304,6 +327,61 @@ const SITE = {
     }).catch(function(){return SITE});
   }
 
+  /* ---------- gallery (video first, then images) ---------- */
+  function ytId(v){var m=v.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);return m?m[1]:null}
+  function mediaOf(p){
+    var vs=p.videos&&p.videos.length?p.videos:(p.video?[p.video]:[]);
+    var is=p.images&&p.images.length?p.images:(p.image?[p.image]:[]);
+    return vs.map(function(s){return {t:'v',src:s}}).concat(is.map(function(s){return {t:'i',src:s}}));
+  }
+  function thumbSrc(m){var y=m.t==='v'&&ytId(m.src);return y?'https://i.ytimg.com/vi/'+y+'/hqdefault.jpg':(m.t==='i'?m.src:'')}
+  function stageHtml(m){
+    if(m.t==='i')return '<img src="'+esc(m.src)+'" alt="">';
+    var y=ytId(m.src);
+    if(y)return '<iframe src="https://www.youtube.com/embed/'+y+'?rel=0" title="Video" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe>';
+    return '<video controls playsinline preload="metadata" src="'+esc(m.src)+'#t=0.1"></video>';
+  }
+  function gallery(el,items){
+    var cur=0;
+    function bad(m,im){
+      if(items.indexOf(m)<0)return;
+      if(m.t==='i'){items=items.filter(function(x){return x!==m});draw();}else im.remove();
+    }
+    function draw(){
+      if(!items.length){el.remove();return;}
+      if(cur>=items.length)cur=items.length-1;
+      var multi=items.length>1;
+      el.innerHTML='<div class="stage">'+stageHtml(items[cur])
+        +(multi?'<button class="nav prev" aria-label="Previous">‹</button><button class="nav next" aria-label="Next">›</button><span class="count">'+(cur+1)+' / '+items.length+'</span>':'')+'</div>'
+        +(multi?'<div class="thumbs">'+items.map(function(m,i){var s=thumbSrc(m);
+          return '<button class="thumb'+(i===cur?' on':'')+'" data-i="'+i+'" aria-label="Item '+(i+1)+'">'+(s?'<img src="'+esc(s)+'" alt="">':'')+(m.t==='v'?'<span class="pl">▶</span>':'')+'</button>';}).join('')+'</div>':'');
+      var list=items.slice(),m0=items[cur];
+      var si=el.querySelector('.stage img');
+      if(si)si.addEventListener('error',function(){bad(m0,si);});
+      el.querySelectorAll('.thumb img').forEach(function(im){
+        var m=list[+im.parentNode.getAttribute('data-i')];
+        im.addEventListener('error',function(){bad(m,im);});
+      });
+      var th=el.querySelector('.thumb.on');
+      if(th&&th.scrollIntoView)th.parentNode.scrollLeft=th.offsetLeft-th.parentNode.clientWidth/2+th.clientWidth/2;
+    }
+    function go(n){cur=(n+items.length)%items.length;draw();}
+    el.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b||!el.contains(b))return;
+      if(b.classList.contains('prev'))go(cur-1);
+      else if(b.classList.contains('next'))go(cur+1);
+      else if(b.classList.contains('thumb'))go(+b.getAttribute('data-i'));
+    });
+    var x0=null;
+    el.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+    el.addEventListener('touchend',function(e){
+      if(x0===null||items.length<2)return;
+      var dx=e.changedTouches[0].clientX-x0;x0=null;
+      if(Math.abs(dx)>50&&!e.target.closest('iframe,video'))go(cur+(dx<0?1:-1));
+    },{passive:true});
+    draw();
+  }
+
   /* ---------- render ---------- */
   function render(S){
     document.title=S.name+' — '+S.role.split(' · ')[0];
@@ -321,8 +399,7 @@ const SITE = {
     $('#projects-list').innerHTML=S.projects.map(function(p){
       return '<article class="card"><h3>'+esc(p.emoji)+' '+esc(p.title)+(p.tag?' <span class="tag">'+esc(p.tag)+'</span>':'')+'</h3>'
       +'<div class="meta">'+esc(p.meta)+'</div>'
-      +(p.image?'<div class="media"><img src="'+esc(p.image)+'" alt="'+esc(p.title)+'"></div>':'')
-      +(p.video?'<div class="media"><video controls playsinline preload="metadata"><source src="'+esc(p.video)+'" type="video/mp4"></video></div>':'')
+      +'<div class="gal"></div>'
       +'<p>'+esc(p.description)+'</p>'
       +'<ul>'+p.bullets.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'
       +(p.links&&p.links.length?'<div class="row">'+p.links.map(function(l){return '<a href="'+esc(l.url)+'">'+esc(l.label)+' →</a>'}).join('')+'</div>':'')
@@ -347,17 +424,7 @@ const SITE = {
     if(S.resume)c.push(['resume','<a href="'+esc(S.resume)+'">download.pdf</a>']);
     $('#contact-list').innerHTML=c.map(function(r){return '<div><b>'+r[0]+'</b>'+r[1]+'</div>'}).join('');
 
-    function drop(el){var m=el.closest('.media');if(m)m.remove();}
-    document.querySelectorAll('.media img').forEach(function(i){
-      if(i.complete&&i.naturalWidth===0)drop(i);
-      i.addEventListener('error',function(){drop(i);});
-    });
-    document.querySelectorAll('.media video').forEach(function(v){
-      var s=v.querySelector('source');
-      if(s)s.addEventListener('error',function(){drop(v);});
-      if(v.networkState===3)drop(v);
-    });
-    window.addEventListener('load',function(){document.querySelectorAll('.media video').forEach(function(v){if(v.networkState===3)drop(v);});});
+    document.querySelectorAll('#projects-list .gal').forEach(function(el,i){gallery(el,mediaOf(S.projects[i]));});
   }
   load().then(render);
 

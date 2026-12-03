@@ -3,8 +3,9 @@ emoji: 🎮
 tag: Commercial
 meta: HFG Entertainments Pvt. Ltd. · Mobile puzzle game
 description: Worked on a commercial mobile puzzle game as a Junior Unity Developer.
+# GALLERY: videos first, then images (uncomment to use)
+# video: https://youtu.be/YOUR_VIDEO_ID
 # image: cover.jpg
-# video: gameplay.mp4
 bullets:
 - Developed 300+ production-ready puzzle levels
 - Built reusable gameplay systems
