@@ -9,8 +9,8 @@ github: https://github.com/Akraja007
 linkedin: https://www.linkedin.com/in/kuppuraja-game-developer/
 itch: https://ak-raja.itch.io/
 # resume: put the PDF in assets/ and uncomment the next line
-# resume: assets/resume.pdf
-levels_shipped: 300
+resume: assets/Kuppuraja A. Resume Unity Developer.pdf
+Unique Puzzles Created: 300
 footer: Thanks for visiting my portfolio! 🎮
 
 # Skills: one per line -> Group: item, item, item

@@ -4,7 +4,7 @@ emoji: 🚜
 tag: In development
 meta: Unity · C# · URP
 description: A mobile-focused JCB simulation game featuring interactive excavator controls and realistic digging mechanics.
-image: cover.jpg
+image: cover.png
 video: gameplay.mp4
 # link: Watch on YouTube | https://youtube.com/your-video
 # link: Source | https://github.com/Akraja007/your-repo
