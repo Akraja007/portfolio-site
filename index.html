@@ -67,6 +67,9 @@ h1{font-size:clamp(34px,7vw,54px);line-height:1.1;margin:10px 0 14px;letter-spac
 .chips span{font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
 .job{border-left:2px solid var(--accent);padding-left:18px;margin-bottom:22px}
 .job h3{margin:0;font-size:18px}.job .meta{margin:4px 0 8px}.job p{margin:0;color:var(--muted)}
+.job ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.job li{margin:4px 0}.job li::marker{color:var(--accent)}
+.job .chips{margin-top:14px}
 .about p{color:var(--muted);max-width:620px;margin:0 0 12px}
 .contact-list{display:grid;gap:10px;font-family:var(--mono);font-size:14px}
 .contact-list div{display:flex;gap:12px;flex-wrap:wrap}
@@ -97,7 +100,7 @@ const SITE = {
     itch: "https://ak-raja.itch.io/"
   },
   resume: "",            // e.g. "assets/resume.pdf" — leave empty to hide the button
-  levelsShipped: 300,    // shown in the code card in the hero
+  uniquePuzzleCreated: 300,    // shown in the code card in the hero
   footer: "Thanks for visiting my portfolio! 🎮",
 
   projects: [
@@ -173,7 +176,17 @@ const SITE = {
     {
       title: "Junior Unity Developer",
       company: "HFG Entertainments Pvt. Ltd.", place: "Chennai", dates: "Sep 2024 – Aug 2026",
-      summary: "Nearly 2 years of professional experience developing commercial mobile games using Unity and C#."
+      summary: "Nearly 2 years of professional experience developing commercial mobile games using Unity and C#.",
+      bullets: [
+        "Developed 300+ production-ready puzzle levels for commercial mobile games.",
+        "Built reusable gameplay systems and modular puzzle mechanics to speed up development.",
+        "Created Unity Editor tools to automate repetitive development workflows.",
+        "Implemented gameplay mechanics, UI, animations and puzzle logic.",
+        "Applied reusable architecture and OOP principles to the Unity C# gameplay code.",
+        "Optimized gameplay systems for mobile performance.",
+        "Collaborated with designers, artists and QA teams throughout development."
+      ],
+      tech: ["Unity", "C#", "ScriptableObjects", "Editor Scripting", "Odin Inspector", "DOTween", "Unity Profiler", "Object Pooling", "Git"]
     }
   ],
 
@@ -208,7 +221,7 @@ const SITE = {
     <span class="kw">string</span> name     = <span class="st">"<span id="c-name"></span>"</span>;
     <span class="kw">string</span> engine   = <span class="st">"Unity + C#"</span>;
     <span class="kw">string</span> location = <span class="st">"<span id="c-loc"></span>"</span>;
-    <span class="kw">int</span>    levelsShipped = <span class="st" id="c-lv"></span>;
+    <span class="kw">int</span>    uniquePuzzleCreated = <span class="st" id="c-lv"></span>;
 
     <span class="kw">void</span> Update() <span class="cm">// every frame</span>
     {
@@ -236,6 +249,8 @@ const SITE = {
     txt.split(/\r?\n/).forEach(function(line){
       var t=line.trim();
       if(!t||t.charAt(0)==='#')return;
+      var sub=line.match(/^\s+[-+]\s+(.*)$/);
+      if(sub&&key&&Array.isArray(o[key])&&o[key].length){var sb=(o._subs=o._subs||{}),ix=o[key].length-1;sb[key]=sb[key]||{};(sb[key][ix]=sb[key][ix]||[]).push(sub[1].trim());return;}
       if(t.indexOf('- ')===0){if(key&&Array.isArray(o[key]))o[key].push(t.slice(2).trim());return;}
       var m=t.match(/^([A-Za-z_]+)\s*:\s*(.*)$/);
       if(!m)return;
@@ -260,11 +275,11 @@ const SITE = {
     var S=JSON.parse(JSON.stringify(SITE));
     ['name','role','intro','location','email','footer','resume'].forEach(function(k){if(o[k]!==undefined)S[k]=o[k]});
     if(o.open_to_work!==undefined)S.openToWork=/^(true|yes|1)$/i.test(o.open_to_work);
-    if(o.levels_shipped!==undefined)S.levelsShipped=o.levels_shipped;
+    if(o.unique_puzzle_created!==undefined)S.uniquePuzzleCreated=o.unique_puzzle_created;
     ['github','linkedin','itch'].forEach(function(k){if(o[k]!==undefined)S.links[k]=o[k]});
     if(o.about&&o.about.length)S.about=o.about;
     if(o.skills&&o.skills.length){S.skills={};o.skills.forEach(function(i){var x=i.indexOf(':');if(x>0)S.skills[i.slice(0,x).trim()]=i.slice(x+1).split(',').map(function(s){return s.trim()}).filter(Boolean)})}
-    if(o.experience&&o.experience.length)S.experience=o.experience.map(function(i){var p=i.split('|').map(function(s){return s.trim()});return {title:p[0],company:p[1],place:p[2],dates:p[3],summary:p[4]||''}});
+    if(o.experience&&o.experience.length)S.experience=o.experience.map(function(i,ix){var p=i.split('|').map(function(s){return s.trim()}),sb=((o._subs||{}).experience||{})[ix]||[],tech=[],bl=[];sb.forEach(function(x){var m=x.match(/^tech\s*:\s*(.*)$/i);if(m)tech=m[1].split(',').map(function(s){return s.trim()}).filter(Boolean);else bl.push(x)});return {title:p[0],company:p[1],place:p[2],dates:p[3],summary:p[4]||'',bullets:bl,tech:tech}});
     return S;
   }
 
@@ -293,7 +308,7 @@ const SITE = {
   function render(S){
     document.title=S.name+' — '+S.role.split(' · ')[0];
     $('#name').textContent=S.name;$('#role').textContent=S.role;$('#intro').textContent=S.intro;
-    $('#c-name').textContent=S.name;$('#c-loc').textContent=S.location;$('#c-lv').textContent=S.levelsShipped;
+    $('#c-name').textContent=S.name;$('#c-loc').textContent=S.location;$('#c-lv').textContent=S.uniquePuzzleCreated;
     $('#foot').textContent=S.footer;$('#foot-name').textContent=S.name;$('#yr').textContent=new Date().getFullYear();
     if(!S.openToWork)$('#open').remove();
 
@@ -319,7 +334,7 @@ const SITE = {
     }).join('');
 
     $('#exp-list').innerHTML=S.experience.map(function(e){
-      return '<div class="job"><h3>'+esc(e.title)+'</h3><div class="meta">'+esc(e.company)+(e.place?' · '+esc(e.place):'')+' · '+esc(e.dates)+'</div><p>'+esc(e.summary)+'</p></div>';
+      return '<div class="job"><h3>'+esc(e.title)+'</h3><div class="meta">'+esc(e.company)+(e.place?' · '+esc(e.place):'')+' · '+esc(e.dates)+'</div><p>'+esc(e.summary)+'</p>'+(e.bullets&&e.bullets.length?'<ul>'+e.bullets.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+(e.tech&&e.tech.length?'<div class="chips">'+e.tech.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>':'')+'</div>';
     }).join('');
 
     $('#about-list').innerHTML=S.about.map(function(t){return '<p>'+esc(t)+'</p>'}).join('');

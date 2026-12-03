@@ -10,7 +10,7 @@ linkedin: https://www.linkedin.com/in/kuppuraja-game-developer/
 itch: https://ak-raja.itch.io/
 # resume: put the PDF in assets/ and uncomment the next line
 resume: assets/Kuppuraja A. Resume Unity Developer.pdf
-Unique Puzzles Created: 300
+unique_puzzle_created: 300
 footer: Thanks for visiting my portfolio! 🎮
 
 # Skills: one per line -> Group: item, item, item
@@ -24,8 +24,17 @@ skills:
 - Tools: Git, Odin Inspector, DOTween
 
 # Experience: Title | Company | Place | Dates | Summary
+# Indented "  - " lines under an entry = bullet points. "  - Tech: a, b, c" = tech chips.
 experience:
 - Junior Unity Developer | HFG Entertainments Pvt. Ltd. | Chennai | Sep 2024 – Aug 2026 | Nearly 2 years of professional experience developing commercial mobile games using Unity and C#.
+  - Developed 300+ production-ready puzzle levels for commercial mobile games.
+  - Built reusable gameplay systems and modular puzzle mechanics to speed up development.
+  - Created Unity Editor tools to automate repetitive development workflows.
+  - Implemented gameplay mechanics, UI, animations and puzzle logic.
+  - Applied reusable architecture and OOP principles to the Unity C# gameplay code.
+  - Optimized gameplay systems for mobile performance.
+  - Collaborated with designers, artists and QA teams throughout development.
+  - Tech: Unity, C#, ScriptableObjects, Editor Scripting, Odin Inspector, DOTween, Unity Profiler, Object Pooling, Git
 
 about:
 - I enjoy solving challenging gameplay programming problems and building reusable technical systems.
