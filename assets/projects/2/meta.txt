@@ -5,7 +5,7 @@ meta: Unity · C# · AR Foundation · Android
 description: A 3D augmented reality wave shooter for Android, played in your real-world space.
 image: cover.jpg
 video: gameplay.mp4
-link: Play on itch.io | https://ak-raja.itch.io/
+#link: Play on itch.io | https://ak-raja.itch.io/
 bullets:
 - AR plane detection and real-world environment placement
 - Enemy wave spawning system
