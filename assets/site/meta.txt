@@ -9,7 +9,7 @@ github: https://github.com/Akraja007
 linkedin: https://www.linkedin.com/in/kuppuraja-game-developer/
 itch: https://ak-raja.itch.io/
 # resume: put the PDF in assets/ and uncomment the next line
-# resume: assets/resume.pdf
+resume: assets/Kuppuraja A. Resume Unity Developer.pdf
 unique_puzzle_created: 300
 footer: Thanks for visiting my portfolio! 🎮
 
